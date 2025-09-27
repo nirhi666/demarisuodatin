@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8B0000">
+<meta name="theme-color" content="#aa0000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(() => console.log('✅ Service Worker aktivoitu'));
+  }
+</script>
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demarisuodatin™</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+
+  <!-- Oma tyylitiedosto -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="banner">Запад — враг! | Мы вас найдем. | Отклонение от линии партии фиксируется. | Народ следит. | Только государство знает правду.</div>
+
+  <h1>☭ SÄÄ KREMLISSÄ: -5°C, PILVISTÄ ☭</h1>
+  <div id="clock">00:00:00</div>
+
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8 text-center">
+        <label for="input" class="form-label text-white">Kirjoita tähän sosialistiset ajatuksesi</label>
+        <textarea id="input" class="form-control mb-3" maxlength="255"></textarea>
+        <button id="translate-btn" class="btn btn-danger">Kapitalistinen vastaus</button>
+        <div id="message"></div>
+        <div id="output"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="flags-container"></div>
+
+  <!-- 🎙️ Äänisoitin -->
+  <audio id="soviet-audio" loop>
+    <source src="Lenin_-_What_Is_Soviet_Power.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- 🔇 Äänenhallintanappi -->
+  <button id="mute-button">Звук выкл.</button>
+
+  <!-- 🎯 Logiikka -->
+  <script>
+    const capitalistOutputs = [
+      "Täällä ei kommunistit juhli.",
+      "Sosialismilla tienaa aika huonosti.",
+      "Vasemmalta ei tule mitään hyvää.",
+      "Talkootyö tuottaa huonosti.",
+      "Hullu tekee halvalla ja idiootti ilmaiseksi.",
+      "Rahalla saa – ilmaiseksi saa paskaa.",
+      "Kapitalismi ei pyydä – se ottaa.",
+      "Tehosta tai häivy.",
+      "Verot on vapaaehtoisia… jollet kysy.",
+      "Tulos tai ulos.",
+      "Ilman voittoa, ei arvoa.",
+      "Myöhästyit taas, selitä se osakkeenomistajalle.",
+      "Kaikki työ on vapaaehtoista – voit aina valita köyhyyden.",
+      "Tasa-arvo ei ole mahdollista ilman tuloeroja.",
+      "Hyvinvointivaltio on illuusio – joku maksaa aina.",
+      "Hyvä ihminen tekee voittoa.",
+      "Raha ei tuo onnea, mutta se tappaa köyhyyden.",
+      "Ihmisen arvo näkyy tuloslaskelmassa.",
+      "Vapaus valita on tärkeämpää kuin oikeus valittaa.",
+      "Ne, jotka eivät halua kasvaa, ovat jo hävinneet."
+    ];
+
+    const surveillanceMessages = [
+      "Tiedustelupalvelu tarkastaa sisältöä. Ole hyvä ja odota...",
+      "Naapurisi ilmoitti tästä viestistä.",
+      "Valvontakamera on aktivoitu.",
+      "Lauseesi tallennettiin turvallisuustietokantaan.",
+      "Naapurivalvonta toimii – sisältö tarkastetaan hetken kuluttua...",
+      "Sosialistinen analyysi käynnissä. Älä poistu.",
+      "Tämä viesti saattaa sisältää epäilyttävää materiaalia.",
+      "Sisältösi lähetettiin tarkempaan käsittelyyn."
+    ];
+
+    const audio = document.getElementById("soviet-audio");
+    const muteButton = document.getElementById("mute-button");
+    let audioStarted = false;
+
+    muteButton.addEventListener("click", () => {
+      audio.muted = !audio.muted;
+      muteButton.innerText = audio.muted ? "Звук вкл." : "Звук выкл.";
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const h = 23 - now.getHours();
+      const m = 59 - now.getMinutes();
+      const s = 59 - now.getSeconds();
+      document.getElementById("clock").innerText =
+        String(h).padStart(2, '0') + ":" +
+        String(m).padStart(2, '0') + ":" +
+        String(s).padStart(2, '0');
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    const flagImages = [
+      'ddr_flag.png',
+      'ddr_emblem.png',
+      'ussr_flag.png',
+      'North_Korea_Flag.png'
+    ];
+
+    function showRandomFlag() {
+      const img = document.createElement('img');
+      img.src = flagImages[Math.floor(Math.random() * flagImages.length)];
+
+      const positions = [
+        { top: '10px', left: '10px' },
+        { bottom: '10px', left: '10px' },
+        { top: '10px', right: '10px' },
+        { bottom: '10px', right: '10px' }
+      ];
+      Object.assign(img.style, positions[Math.floor(Math.random() * positions.length)]);
+
+      document.getElementById('flags-container').appendChild(img);
+      setTimeout(() => { img.style.opacity = 1; }, 100);
+      setTimeout(() => {
+        img.style.opacity = 0;
+        setTimeout(() => img.remove(), 1000);
+      }, 3000);
+    }
+
+    setInterval(showRandomFlag, 6000);
+
+    document.getElementById("translate-btn").addEventListener("click", () => {
+      if (!audioStarted) {
+        audio.play().catch(e => console.log("Äänen automaattikäynnistys estetty:", e));
+        audioStarted = true;
+      }
+
+      const input = document.getElementById("input").value.trim();
+      const message = document.getElementById("message");
+      const output = document.getElementById("output");
+
+      message.innerText = "";
+      output.innerText = "";
+
+      if (input === "") {
+        message.innerText = "Ajatuksia ei havaittu. Kirjoita jotain, toveri.";
+        return;
+      }
+
+      message.innerText = surveillanceMessages[Math.floor(Math.random() * surveillanceMessages.length)];
+      setTimeout(() => {
+        output.innerText = capitalistOutputs[Math.floor(Math.random() * capitalistOutputs.length)];
+      }, 1500 + Math.random() * 1500);
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      function enableAudioOnInteraction() {
+        if (audio) {
+          audio.play().catch(e => console.warn("Autoplay estetty, käyttäjän pitää klikata"));
+        }
+        document.removeEventListener("click", enableAudioOnInteraction);
+      }
+      document.addEventListener("click", enableAudioOnInteraction);
+    });
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(reg => console.log('Service Worker rekisteröity:', reg.scope))
+      .catch(err => console.error('Service Worker epäonnistui:', err));
+  }
+</script>
+
+
+</body>
+</html>
+
+

@@ -1,0 +1,168 @@
+/* Yleinen ulkoasu */
+body {
+  background: #111 url('A_black_and_white_surveillance_camera_image_captur.png') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  font-family: 'Russo One', sans-serif;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: -1;
+}
+
+/* Banneri */
+#banner {
+  background-color: darkred;
+  color: white;
+  padding: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  animation: scrollBanner 10s linear infinite;
+}
+
+@keyframes scrollBanner {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Otsikko ja kello */
+h1 {
+  margin-top: 70px;
+  margin-bottom: 10px;
+  color: darkred;
+  font-size: 26px;
+}
+
+#clock {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+/* Lomakealue */
+textarea.form-control {
+  background-color: #ccc;
+  color: black;
+  font-size: 16px;
+  border: 2px solid black;
+  resize: none;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+#translate-btn {
+  font-size: 18px;
+  padding: 10px 20px;
+  border: 2px solid black;
+  text-transform: uppercase;
+}
+
+#translate-btn:hover {
+  background-color: red;
+  color: white;
+}
+
+/* Ilmoitus ja vastausalue */
+#message {
+  margin-top: 15px;
+  font-style: italic;
+  min-height: 30px;
+  color: white;
+  font-size: 16px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#output {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #eee;
+  color: darkred;
+  font-weight: bold;
+  width: 100%;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 3px solid black;
+  text-align: center;
+  font-size: 22px;
+  min-height: 60px;
+  box-sizing: border-box;
+}
+
+/* Liput */
+#flags-container img {
+  position: fixed;
+  width: 80px;
+  opacity: 0;
+  z-index: 10;
+  transition: opacity 1s ease-in-out;
+}
+
+/* Mute-nappi */
+#mute-button {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+  z-index: 1000;
+  background-color: #222;
+  color: white;
+  font-size: 14px;
+  padding: 6px 12px;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+/* Responsiivisuus */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 20px;
+    margin-top: 90px;
+  }
+
+  #clock {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  #banner {
+    font-size: 12px;
+    padding: 5px;
+  }
+
+  textarea.form-control,
+  #output,
+  #message {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 16px;
+  }
+
+  #translate-btn {
+    font-size: 16px;
+    padding: 10px 16px;
+    margin-bottom: 10px;
+  }
+
+  #mute-button {
+    top: 10px;
+    right: 10px;
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}

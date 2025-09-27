@@ -1,0 +1,79 @@
+/* Yleinen asettelu ja tausta */
+body {
+  background: #111 url('A_black_and_white_surveillance_camera_image_captur.png') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  font-family: 'Russo One', sans-serif;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Tekstisyöte, vastaus ja viestit yhteinen asettelu */
+#input, #output, #message {
+  width: 90%;
+  max-width: 400px;
+  box-sizing: border-box;
+  font-family: 'Russo One', sans-serif;
+  font-size: 16px;
+  padding: 10px;
+}
+
+/* Tulostusalue */
+#output {
+  color: darkred;
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+/* Tarkastusviesti (valvonta) */
+#message {
+  background-color: rgba(255, 255, 255, 0.75);
+  color: black;
+  margin: 10px auto;
+  border-radius: 6px;
+}
+
+/* Lippuanimaatiot */
+#flags-container img {
+  position: fixed;
+  width: 80px;
+  opacity: 0;
+  z-index: 10;
+  transition: opacity 1s ease-in-out;
+}
+
+/* Ääninappi */
+#mute-button {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  background-color: darkred;
+  color: white;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 2px solid black;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+/* Kaikki painikkeet */
+button {
+  font-family: 'Russo One', sans-serif;
+  font-size: 16px;
+  padding: 10px 20px;
+  background-color: black;
+  color: white;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: darkred;
+  color: #fff;
+}
+
+
